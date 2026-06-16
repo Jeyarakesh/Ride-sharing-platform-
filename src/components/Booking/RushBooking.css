@@ -1,0 +1,192 @@
+.rush-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.rush-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.rush-header h3 {
+  font-size: 1rem;
+}
+
+.rush-desc {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.rush-trigger-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #FF6D00, #FF9100);
+  color: white;
+  font-weight: 700;
+  padding: 1rem;
+}
+
+.rush-trigger-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 109, 0, 0.35);
+}
+
+/* Active state */
+.rush-active {
+  border-color: #FF6D00;
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+}
+
+.rush-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FF6D00;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.8); opacity: 0.4; }
+}
+
+.rush-timer-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 1.5rem auto;
+}
+
+.rush-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.rush-ring-bg {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.08);
+  stroke-width: 6;
+}
+
+.rush-ring-fg {
+  fill: none;
+  stroke: #FF6D00;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 264;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.rush-timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: #BF360C;
+}
+
+.rush-timer-text span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rush-riders-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.rush-rider-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #E0E0E0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.rush-rider-avatar.filled {
+  background: #FF6D00;
+  color: white;
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rush-rider-avatar.confirmed {
+  background: #43A047;
+  color: white;
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.rush-status {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #BF360C;
+}
+
+/* Confirmed state */
+.rush-confirmed {
+  text-align: center;
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  border-color: #43A047;
+}
+
+.rush-confirmed-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #43A047;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rush-confirmed h3 {
+  color: #2E7D32;
+}
+
+.rush-confirmed p {
+  color: #388E3C;
+  font-size: 0.9rem;
+}
+
+/* Expired state */
+.rush-expired {
+  text-align: center;
+  background: #FFF3E0;
+  border-color: #FF9800;
+}
+
+.rush-expired h3 {
+  color: #E65100;
+}
+
+.rush-expired p {
+  color: #BF360C;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,144 @@
+.waitlist-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.waitlist-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.waitlist-header h3 {
+  font-size: 1rem;
+}
+
+.waitlist-desc {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.waitlist-join-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--secondary), #1565C0);
+  color: white;
+  font-weight: 600;
+}
+
+.waitlist-join-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26, 115, 232, 0.35);
+}
+
+/* Joined state */
+.waitlist-joined {
+  text-align: center;
+  border-color: var(--secondary);
+  background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+}
+
+.waitlist-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.waitlist-icon-circle.joined {
+  background: var(--secondary);
+  color: white;
+  animation: floatBob 2s ease-in-out infinite;
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.waitlist-joined h3 {
+  color: #1565C0;
+}
+
+.waitlist-joined p {
+  color: #1976D2;
+  font-size: 0.9rem;
+}
+
+.waitlist-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.waitlist-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #BBDEFB;
+  border: 2px solid var(--secondary);
+  transition: var(--transition);
+}
+
+.waitlist-dot.active {
+  background: var(--secondary);
+}
+
+.waitlist-line {
+  width: 60px;
+  height: 3px;
+  background: #BBDEFB;
+}
+
+.waitlist-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  font-size: 0.7rem;
+  color: #1976D2;
+  font-weight: 600;
+}
+
+/* Available state */
+.waitlist-available {
+  text-align: center;
+  border-color: #43A047;
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  animation: glowGreen 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glowGreen {
+  from { box-shadow: 0 0 8px rgba(67, 160, 71, 0.2); }
+  to { box-shadow: 0 0 20px rgba(67, 160, 71, 0.5); }
+}
+
+.waitlist-icon-circle.available {
+  background: #43A047;
+  color: white;
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.waitlist-available h3 {
+  color: #2E7D32;
+}
+
+.waitlist-available p {
+  color: #388E3C;
+  font-size: 0.9rem;
+}
