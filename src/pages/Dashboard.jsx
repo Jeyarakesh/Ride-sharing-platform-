@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Users, Info, ShieldAlert, Fuel, ShieldCheck } from 'lucide-react';
+import { MapPin, Users, Info, Fuel } from 'lucide-react';
 import ShiftSelector from '../components/Booking/ShiftSelector';
-import SubscriptionCard from '../components/Booking/SubscriptionCard';
-import RushBooking from '../components/Booking/RushBooking';
-import WaitlistPanel from '../components/Booking/WaitlistPanel';
 import LiveTracker from '../components/Safety/LiveTracker';
 import './Dashboard.css';
 
@@ -14,8 +11,6 @@ const Dashboard = () => {
   const [fare, setFare] = useState(45);
   const [selectedCorridor, setSelectedCorridor] = useState(0);
   const [rideState, setRideState] = useState('browsing'); // browsing | booked | riding
-  const [showSubscription, setShowSubscription] = useState(false);
-  const [womenOnly, setWomenOnly] = useState(false);
   const [corridors, setCorridors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
@@ -95,25 +90,6 @@ const Dashboard = () => {
         setRideState('browsing');
       }} />
 
-      {/* Women-Only Filter */}
-      {rideState === 'browsing' && (
-        <div className="women-only-filter">
-          <label className="toggle-label" style={{ margin: 0, width: '100%' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <ShieldCheck size={18} color="#D81B60" />
-              <span style={{ color: '#D81B60', fontWeight: '600' }}>Women-Only Ride</span>
-            </div>
-            <button
-              className={`toggle-switch ${womenOnly ? 'on' : ''}`}
-              style={{ background: womenOnly ? '#D81B60' : '#ccc' }}
-              onClick={() => setWomenOnly(!womenOnly)}
-            >
-              <span className="toggle-knob" />
-            </button>
-          </label>
-        </div>
-      )}
-
       {/* Live Tracker (when riding) */}
       <LiveTracker rideActive={rideState === 'riding'} />
 
@@ -181,9 +157,6 @@ const Dashboard = () => {
         </div>
       )}
 
-      {/* Waitlist (when group is full) */}
-      <WaitlistPanel groupFull={groupFull && rideState !== 'riding'} />
-
       {/* Fare Negotiation */}
       {rideState !== 'riding' && !groupFull && (
         <div className="card fare-card">
@@ -213,21 +186,6 @@ const Dashboard = () => {
         </div>
       )}
 
-      {/* Subscription Card (Morning shift = professionals) */}
-      {activeShift === 'morning' && rideState === 'browsing' && (
-        <>
-          <button className="subscription-toggle" onClick={() => setShowSubscription(!showSubscription)}>
-            {showSubscription ? 'Hide Subscription Plans' : '📅 View Recurring Passes'}
-          </button>
-          {showSubscription && <SubscriptionCard />}
-        </>
-      )}
-
-      {/* Rush Booking (Evening shift = students) */}
-      {activeShift === 'evening' && rideState === 'browsing' && !groupFull && (
-        <RushBooking />
-      )}
-
       {/* Main Action Button */}
       {rideState === 'browsing' && !groupFull && (
         <button className="btn btn-primary main-action-btn" onClick={handleJoinGroup}>
@@ -241,16 +199,6 @@ const Dashboard = () => {
           <span>Confirming with your Saarthi...</span>
         </div>
       )}
-
-      {/* Floating SOS */}
-      <div className="floating-sos">
-        <button
-          className="sos-btn"
-          onClick={() => alert('🚨 SOS Triggered!\n\n• Local police alerted\n• Emergency contact notified\n• Platform response team activated')}
-        >
-          <ShieldAlert size={28} />
-        </button>
-      </div>
         </>
       )}
     </div>

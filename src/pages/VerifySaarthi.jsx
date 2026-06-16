@@ -9,16 +9,6 @@ const VerifySaarthi = () => {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const docStyle = {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '1rem',
-    background: '#F1F3F4',
-    borderRadius: 'var(--radius-sm)',
-    marginBottom: '0.75rem'
-  };
-
   const handleSubmit = async () => {
     if (!name) return alert('Name is required');
     setIsSubmitting(true);
@@ -63,37 +53,6 @@ const VerifySaarthi = () => {
             </div>
             <div className="input-group" style={{ marginBottom: '1.5rem' }}>
               <input type="email" placeholder="Email Address (Optional)" value={email} onChange={(e) => setEmail(e.target.value)} style={{ width: '100%', padding: '0.75rem', borderRadius: '4px', border: '1px solid #ccc' }} />
-            </div>
-
-            <h3 style={{ marginBottom: '1rem', fontSize: '1rem' }}>Required Documents</h3>
-            
-            <div style={docStyle}>
-              <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-                <FileText size={20} color="var(--primary)" />
-                <span>Driving License</span>
-              </div>
-              <Camera size={18} color="var(--text-light)" />
-            </div>
-
-            <div style={docStyle}>
-              <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-                <FileText size={20} color="var(--primary)" />
-                <span>Vehicle RC (Aadhar)</span>
-              </div>
-              <Camera size={18} color="var(--text-light)" />
-            </div>
-
-            <div style={docStyle}>
-              <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-                <FileText size={20} color="var(--primary)" />
-                <span>Fitness Certificate</span>
-              </div>
-              <Camera size={18} color="var(--text-light)" />
-            </div>
-
-            <div style={{ display: 'flex', gap: '0.5rem', background: '#FFF9C4', padding: '0.75rem', borderRadius: '8px', marginTop: '1rem' }}>
-              <AlertCircle size={20} color="#FBC02D" />
-              <p style={{ fontSize: '0.8rem', color: '#827717' }}>Physical verification will follow digital document submission.</p>
             </div>
           </div>
 

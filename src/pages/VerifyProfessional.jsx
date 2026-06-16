@@ -7,7 +7,6 @@ const VerifyProfessional = () => {
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
-  const [industry, setIndustry] = useState('Hinjewadi IT Park');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async () => {
@@ -20,8 +19,7 @@ const VerifyProfessional = () => {
         body: JSON.stringify({
           name,
           email,
-          role: 'professional',
-          metaData: { industry }
+          role: 'professional'
         })
       });
       const data = await response.json();
@@ -62,16 +60,6 @@ const VerifyProfessional = () => {
             <p style={{ fontSize: '0.75rem', marginTop: '0.5rem', color: 'var(--text-light)' }}>
               We'll send a verification link to your work email.
             </p>
-          </div>
-          
-          <div className="input-group">
-            <label className="input-label">Industry / Cluster</label>
-            <select value={industry} onChange={(e) => setIndustry(e.target.value)}>
-              <option>Hinjewadi IT Park</option>
-              <option>Whitefield</option>
-              <option>Cyber City</option>
-              <option>Magarpatta</option>
-            </select>
           </div>
 
           <button onClick={handleSubmit} disabled={isSubmitting} className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }}>

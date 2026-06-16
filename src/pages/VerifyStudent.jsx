@@ -6,7 +6,7 @@ const VerifyStudent = () => {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [name, setName] = useState('');
-  const [college, setCollege] = useState('');
+  const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async () => {
@@ -18,8 +18,8 @@ const VerifyStudent = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name,
-          role: 'student',
-          metaData: { college }
+          email,
+          role: 'student'
         })
       });
       const data = await response.json();
@@ -51,15 +51,8 @@ const VerifyStudent = () => {
             <input type="text" placeholder="Enter your full name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="input-group">
-            <label className="input-label">College / University Name</label>
-            <input type="text" placeholder="e.g. IIT Madras, COEP" value={college} onChange={(e) => setCollege(e.target.value)} />
-          </div>
-          <div className="input-group">
-            <label className="input-label">Upload College ID (Front)</label>
-            <div style={{ border: '2px dashed var(--border)', borderRadius: 'var(--radius-md)', padding: '2rem', textAlign: 'center', cursor: 'pointer' }}>
-              <Upload style={{ color: 'var(--text-light)', marginBottom: '0.5rem' }} />
-              <p style={{ fontSize: '0.8rem' }}>Tap to upload or take a photo</p>
-            </div>
+            <label className="input-label">Email Address</label>
+            <input type="email" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <button onClick={handleSubmit} disabled={isSubmitting} className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }}>
             {isSubmitting ? 'Submitting...' : <><ChevronRight size={18} /> Submit for Review</>}
