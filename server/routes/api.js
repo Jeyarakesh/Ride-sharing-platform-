@@ -1,45 +1,19 @@
 const express = require('express');
 const router = express.Router();
-const Corridor = require('../models/Corridor');
-const RideGroup = require('../models/RideGroup');
-
-// Seed database endpoint for testing purposes
-router.post('/seed', async (req, res) => {
-  try {
-    await Corridor.deleteMany({});
-    
-    const morningCorridors = [
-      { name: 'Wakad → Hinjewadi Ph 2', shift: 'morning', saarthisCount: 4, trustScore: 4.8 },
-      { name: 'Kothrud → Hinjewadi Ph 1', shift: 'morning', saarthisCount: 2, trustScore: 4.5 },
-      { name: 'Baner → Hinjewadi Ph 3', shift: 'morning', saarthisCount: 3, trustScore: 4.9 },
-    ];
-    
-    const eveningCorridors = [
-      { name: 'Hinjewadi Ph 2 → Wakad', shift: 'evening', saarthisCount: 3, trustScore: 4.7 },
-      { name: 'Hinjewadi Ph 1 → Kothrud', shift: 'evening', saarthisCount: 2, trustScore: 4.2 },
-      { name: 'Hinjewadi Ph 3 → Baner', shift: 'evening', saarthisCount: 1, trustScore: 4.9 },
-    ];
-
-    await Corridor.insertMany([...morningCorridors, ...eveningCorridors]);
-    res.json({ message: 'Database seeded successfully' });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
+const { readDB, writeDB } = require('../db');
 
 // GET Corridors based on shift
-router.get('/corridors', async (req, res) => {
+router.get('/corridors', (req, res) => {
   try {
+    const db = readDB();
     const shift = req.query.shift || 'morning';
-    const corridors = await Corridor.find({ shift });
+    const filtered = db.corridors.filter(c => c.shift === shift);
     
-    // We will attach some mock "seats" and "max" info to match frontend expectations
-    // In a real app, this would come from aggregating active RideGroups for that corridor
-    const enhancedCorridors = corridors.map((c, idx) => ({
-      ...c.toObject(),
+    const enhancedCorridors = filtered.map((c, idx) => ({
+      ...c,
       id: c._id,
       nextDepart: `${Math.floor(Math.random() * 15) + 5} mins`,
-      seats: shift === 'morning' ? [3, 1, 4][idx % 3] : [2, 4, 0][idx % 3], // mock data based on frontend index
+      seats: shift === 'morning' ? [3, 1, 4][idx % 3] : [2, 4, 0][idx % 3],
       max: shift === 'morning' ? [4, 4, 6][idx % 3] : [4, 6, 4][idx % 3]
     }));
     
@@ -50,46 +24,40 @@ router.get('/corridors', async (req, res) => {
 });
 
 // Create or join a ride group
-router.post('/rides/join', async (req, res) => {
+router.post('/rides/join', (req, res) => {
   try {
-    const { corridorId, fareProposal } = req.body;
+    const { corridorId, fareProposal, userId } = req.body;
+    const db = readDB();
     
-    // Simplistic logic: Just create a new ride group or find an existing 'filling' one
-    let rideGroup = await RideGroup.findOne({ corridor: corridorId, status: 'filling' });
+    let rideGroup = db.rideGroups.find(r => r.corridor === corridorId && r.status === 'filling');
     
     if (!rideGroup) {
-      rideGroup = new RideGroup({
+      rideGroup = {
+        _id: Date.now().toString(),
         corridor: corridorId,
         fareProposal,
-        status: 'filling'
-      });
-      await rideGroup.save();
+        status: 'filling',
+        users: [userId]
+      };
+      db.rideGroups.push(rideGroup);
+    } else {
+      if (!rideGroup.users.includes(userId)) {
+        rideGroup.users.push(userId);
+      }
     }
     
+    writeDB(db);
     res.json({ message: 'Joined ride group successfully', rideGroup });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-// Start a rush booking
-router.post('/rides/rush', async (req, res) => {
+// Debug endpoint to view all data
+router.get('/debug', (req, res) => {
   try {
-    const { corridorId, fareProposal } = req.body;
-    
-    const expiresAt = new Date(Date.now() + 2 * 60 * 1000); // 2 mins from now
-    
-    const rushRide = new RideGroup({
-      corridor: corridorId,
-      fareProposal,
-      isRush: true,
-      status: 'filling',
-      expiresAt
-    });
-    
-    await rushRide.save();
-    
-    res.json({ message: 'Rush booking started', rushRide });
+    const db = readDB();
+    res.json(db);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

@@ -1,0 +1,66 @@
+{
+  "users": [
+    {
+      "_id": "1781583667515",
+      "name": "S",
+      "email": "charmsidhu@gmail.com",
+      "role": "professional",
+      "verified": true
+    }
+  ],
+  "rideGroups": [
+    {
+      "_id": "1781583717892",
+      "corridor": "1",
+      "fareProposal": 45,
+      "status": "filling",
+      "users": [
+        "1781583667515"
+      ]
+    }
+  ],
+  "corridors": [
+    {
+      "_id": "1",
+      "name": "Wakad → Hinjewadi Ph 2",
+      "shift": "morning",
+      "saarthisCount": 4,
+      "trustScore": 4.8
+    },
+    {
+      "_id": "2",
+      "name": "Kothrud → Hinjewadi Ph 1",
+      "shift": "morning",
+      "saarthisCount": 2,
+      "trustScore": 4.5
+    },
+    {
+      "_id": "3",
+      "name": "Baner → Hinjewadi Ph 3",
+      "shift": "morning",
+      "saarthisCount": 3,
+      "trustScore": 4.9
+    },
+    {
+      "_id": "4",
+      "name": "Hinjewadi Ph 2 → Wakad",
+      "shift": "evening",
+      "saarthisCount": 3,
+      "trustScore": 4.7
+    },
+    {
+      "_id": "5",
+      "name": "Hinjewadi Ph 1 → Kothrud",
+      "shift": "evening",
+      "saarthisCount": 2,
+      "trustScore": 4.2
+    },
+    {
+      "_id": "6",
+      "name": "Hinjewadi Ph 3 → Baner",
+      "shift": "evening",
+      "saarthisCount": 1,
+      "trustScore": 4.9
+    }
+  ]
+}

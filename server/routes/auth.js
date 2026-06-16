@@ -1,29 +1,26 @@
 const express = require('express');
 const router = express.Router();
-const User = require('../models/User');
+const { readDB, writeDB } = require('../db');
 
-// Simple register/onboard endpoint for the prototype
-router.post('/register', async (req, res) => {
+router.post('/register', (req, res) => {
   try {
-    const { name, email, role, metaData } = req.body;
+    const { name, email, role } = req.body;
 
-    // For this prototype, we'll just check if email exists. If so, return the user (simulate login)
-    // If not, create a new user.
-    
-    // In a real app, email might be optional for Saarthis, but our schema requires it.
-    // If email is not provided, we will generate a dummy one for the prototype.
     const userEmail = email || `${name.replace(/\s+/g, '').toLowerCase()}_${Date.now()}@example.com`;
 
-    let user = await User.findOne({ email: userEmail });
+    const db = readDB();
+    let user = db.users.find(u => u.email === userEmail);
     
     if (!user) {
-      user = new User({
+      user = {
+        _id: Date.now().toString(),
         name,
         email: userEmail,
         role,
-        verified: true // Auto-verify for prototype demo purposes
-      });
-      await user.save();
+        verified: true
+      };
+      db.users.push(user);
+      writeDB(db);
     }
 
     res.json({ message: 'Success', user });
