@@ -6,6 +6,33 @@
       "email": "charmsidhu@gmail.com",
       "role": "professional",
       "verified": true
+    },
+    {
+      "_id": "1781599739746",
+      "name": "Siddhaarth S",
+      "email": "727723EUCB055@skcet.ac.in",
+      "role": "student",
+      "verified": true
+    },
+    {
+      "_id": "1781600000000",
+      "name": "Rahul Kumar",
+      "email": "rahul@saarthi.com",
+      "role": "saarthi",
+      "verified": true,
+      "trustScore": 4.8,
+      "drivingLicenseNumber": "DL-1220261234567",
+      "drivingLicensePhoto": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?auto=format&fit=crop&q=80&w=200",
+      "vehicleType": "auto",
+      "vehiclePhoto": "https://images.unsplash.com/photo-1566008889986-7a840e53a272?auto=format&fit=crop&q=80&w=400",
+      "hasPreviousCharges": false
+    },
+    {
+      "_id": "1782133657782",
+      "name": "Siddhu",
+      "email": "sidhu@gmail.com",
+      "role": "student",
+      "verified": true
     }
   ],
   "rideGroups": [
@@ -15,7 +42,17 @@
       "fareProposal": 45,
       "status": "filling",
       "users": [
-        "1781583667515"
+        "1781583667515",
+        "1781599739746"
+      ]
+    },
+    {
+      "_id": "1782133852079",
+      "corridor": "4",
+      "fareProposal": 63,
+      "status": "filling",
+      "users": [
+        "1782133657782"
       ]
     }
   ],

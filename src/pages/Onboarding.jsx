@@ -17,38 +17,77 @@ const Onboarding = () => {
       </header>
 
       <div style={{ display: 'grid', gap: '1.5rem' }}>
-        <button onClick={() => handleSelection('student')} className="card" style={{ width: '100%', textAlign: 'left', cursor: 'pointer', background: 'white' }}>
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <div style={{ padding: '1rem', background: '#E3F2FD', borderRadius: '12px', color: '#1E88E5' }}>
+        <button 
+          onClick={() => handleSelection('student')} 
+          className="card onboarding-card" 
+          style={{ 
+            width: '100%', 
+            textAlign: 'left', 
+            cursor: 'pointer', 
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'var(--surface)',
+            color: 'var(--text)',
+            padding: '1.5rem',
+            display: 'block'
+          }}
+        >
+          <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
+            <div style={{ padding: '0.85rem', background: 'rgba(30, 136, 229, 0.15)', borderRadius: '12px', color: '#64B5F6' }}>
               <GraduationCap size={32} />
             </div>
             <div>
-              <h3 style={{ marginBottom: '0.25rem' }}>I'm a Student</h3>
-              <p style={{ fontSize: '0.9rem' }}>Evening commutes, verified college groups.</p>
+              <h3 style={{ marginBottom: '0.25rem', color: 'var(--text)' }}>I'm a Student</h3>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-light)' }}>Evening commutes, verified college groups.</p>
             </div>
           </div>
         </button>
 
-        <button onClick={() => handleSelection('professional')} className="card" style={{ width: '100%', textAlign: 'left', cursor: 'pointer', background: 'white' }}>
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <div style={{ padding: '1rem', background: '#E8F5E9', borderRadius: '12px', color: '#43A047' }}>
+        <button 
+          onClick={() => handleSelection('professional')} 
+          className="card onboarding-card" 
+          style={{ 
+            width: '100%', 
+            textAlign: 'left', 
+            cursor: 'pointer', 
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'var(--surface)',
+            color: 'var(--text)',
+            padding: '1.5rem',
+            display: 'block'
+          }}
+        >
+          <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
+            <div style={{ padding: '0.85rem', background: 'rgba(67, 160, 71, 0.15)', borderRadius: '12px', color: '#81C784' }}>
               <Briefcase size={32} />
             </div>
             <div>
-              <h3 style={{ marginBottom: '0.25rem' }}>I'm a Professional</h3>
-              <p style={{ fontSize: '0.9rem' }}>Morning office runs, reliable subscriptions.</p>
+              <h3 style={{ marginBottom: '0.25rem', color: 'var(--text)' }}>I'm a Professional</h3>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-light)' }}>Morning office runs, reliable subscriptions.</p>
             </div>
           </div>
         </button>
 
-        <button onClick={() => handleSelection('saarthi')} className="card" style={{ width: '100%', textAlign: 'left', cursor: 'pointer', background: 'white', border: '2px solid var(--accent)' }}>
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <div style={{ padding: '1rem', background: '#FFF8E1', borderRadius: '12px', color: '#FBC02D' }}>
+        <button 
+          onClick={() => handleSelection('saarthi')} 
+          className="card onboarding-card" 
+          style={{ 
+            width: '100%', 
+            textAlign: 'left', 
+            cursor: 'pointer', 
+            border: '2px solid var(--primary)', 
+            background: 'rgba(0, 245, 212, 0.03)',
+            color: 'var(--text)',
+            padding: '1.5rem',
+            display: 'block'
+          }}
+        >
+          <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
+            <div style={{ padding: '0.85rem', background: 'rgba(251, 192, 45, 0.15)', borderRadius: '12px', color: '#FFF176' }}>
               <Car size={32} />
             </div>
             <div>
-              <h3 style={{ marginBottom: '0.25rem' }}>I'm a Saarthi (Driver)</h3>
-              <p style={{ fontSize: '0.9rem' }}>Be a micro-entrepreneur. No commissions.</p>
+              <h3 style={{ marginBottom: '0.25rem', color: 'var(--text)' }}>I'm a Saarthi (Driver)</h3>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-light)' }}>Be a micro-entrepreneur. No commissions.</p>
             </div>
           </div>
         </button>

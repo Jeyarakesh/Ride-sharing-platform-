@@ -1,19 +1,57 @@
-import React, { useState } from 'react';
-import { UserX, ShieldAlert, Award, TrendingUp, CheckCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { UserX, ShieldAlert, Award, TrendingUp, CheckCircle, LogOut } from 'lucide-react';
 import './SaarthiDashboard.css';
 
 const SaarthiDashboard = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('overview');
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      const parsed = JSON.parse(savedUser);
+      setUser(parsed);
+      if (parsed.role !== 'saarthi') {
+        navigate('/dashboard');
+      }
+    } else {
+      navigate('/');
+    }
+  }, [navigate]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    navigate('/');
+  };
 
   return (
     <div className="dashboard-container animate-fade-in" style={{ paddingBottom: '2rem' }}>
-      <header className="dashboard-header" style={{ borderBottom: '1px solid var(--border)', paddingBottom: '1rem', marginBottom: '1.5rem' }}>
+      <header className="dashboard-header" style={{ borderBottom: '1px solid var(--border)', paddingBottom: '1rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <h2 className="dashboard-title">Saarthi Partner</h2>
-          <p className="dashboard-subtitle">Rahul Kumar • ID: S-4921</p>
+          <p className="dashboard-subtitle">{user ? user.name : 'Rahul Kumar'} • ID: S-49{user ? user._id?.slice(-2) : '21'}</p>
         </div>
-        <div className="saarthi-badge">
-          ⭐ 4.8
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div className="saarthi-badge" style={{ margin: 0 }}>
+            ⭐ {user && user.trustScore ? user.trustScore.toFixed(1) : '4.8'}
+          </div>
+          <button 
+            onClick={handleLogout}
+            className="btn btn-outline"
+            style={{ 
+              padding: '0.4rem 0.8rem', 
+              fontSize: '0.75rem', 
+              borderRadius: '20px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.25rem',
+              cursor: 'pointer'
+            }}
+          >
+            <LogOut size={12} /> Log Out
+          </button>
         </div>
       </header>
 
@@ -41,7 +79,7 @@ const SaarthiDashboard = () => {
                 <span className="stat-value">0%</span>
               </div>
             </div>
-            <p className="commission-note">You keep 100% of your ride earnings. Flat fee paid for May 2026.</p>
+            <p className="commission-note">You keep 100% of your ride earnings. Flat fee paid for current cycle.</p>
           </div>
 
           {/* Route Seniority */}
